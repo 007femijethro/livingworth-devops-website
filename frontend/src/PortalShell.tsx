@@ -4,7 +4,7 @@ import { ProfileAvatar, ProfilePictureEditor } from './ProfilePicture';
 import { useAcademySettings } from './AcademySettingsContext';
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 
-const icons: Record<string,string> = { Overview:'⌂',Calendar:'▦',Applications:'◫','Profile requests':'▧',Profile:'♙',Students:'◉',Certificates:'◇',Leaderboard:'↗',Mentors:'♙',Stories:'✦','My stories':'✦',Announcements:'◌',Programme:'▦',Learning:'▤',Assignments:'✓',Attendance:'◷','Live class':'●','Live quiz':'⚡',Notifications:'◎',Security:'⌾','About & Help':'?',Settings:'⚙','Class Activity':'✎'  };
+const icons: Record<string,string> = { Overview:'⌂',Calendar:'▦',Applications:'◫','Profile requests':'▧',Profile:'♙',Students:'◉',Certificates:'◇',Leaderboard:'↗',Mentors:'♙',Stories:'✦','My stories':'✦',Announcements:'◌',Programme:'▦',Learning:'▤',Assignments:'✓',Projects:'▣',Attendance:'◷','Live class':'●','Live quiz':'⚡',Notifications:'◎',Security:'⌾','About & Help':'?',Settings:'⚙','Class Activity':'✎'  };
 
 export default function PortalShell({ role,user,active,items,onSelect,logout,children,unreadAnnouncements=0,forceSecurity=false }: { role:string; user:any; active:string; items:string[]; onSelect:(item:string)=>void; logout:()=>void; children:ReactNode; unreadAnnouncements?:number; forceSecurity?:boolean }) {
   const academy=useAcademySettings();

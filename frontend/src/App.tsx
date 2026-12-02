@@ -1,4 +1,5 @@
 // @ts-nocheck
+import ProjectsCenter from './ProjectsCenter';
 import {applyPageSeo} from './seo';
 import {sessionRestoreAction} from './session-restore';
 import QuizCompletion,{QuizCountdownControl} from './QuizCompletion';
@@ -107,14 +108,14 @@ const Logo = () => (
 );
 
 const portalItems = {
-  admin: ["Overview", "Calendar", "Applications", "Profile requests", "Students", "Certificates", "Leaderboard", "Mentors", "Stories", "Announcements", "Learning", "Class Activity", "Assignments", "Attendance", "Live class", "Live quiz", "Settings", "Security", "About & Help"],
-  mentor: ["Overview", "Calendar", "Students", "Certificates", "Leaderboard", "Stories", "Announcements", "Learning", "Class Activity", "Assignments", "Attendance", "Live class", "Live quiz", "Security", "About & Help"],
-  student: ["Overview", "Calendar", "Notifications", "My stories", "Announcements", "Programme", "Learning", "Class Activity", "Assignments", "Certificates", "Leaderboard", "Attendance", "Live class", "Live quiz", "Security", "About & Help"],
+  admin: ["Overview", "Calendar", "Applications", "Profile requests", "Students", "Certificates", "Leaderboard", "Mentors", "Stories", "Announcements", "Learning", "Class Activity", "Assignments", "Projects", "Attendance", "Live class", "Live quiz", "Settings", "Security", "About & Help"],
+  mentor: ["Overview", "Calendar", "Students", "Certificates", "Leaderboard", "Stories", "Announcements", "Learning", "Class Activity", "Assignments", "Projects", "Attendance", "Live class", "Live quiz", "Security", "About & Help"],
+  student: ["Overview", "Calendar", "Notifications", "My stories", "Announcements", "Programme", "Learning", "Class Activity", "Assignments", "Projects", "Certificates", "Leaderboard", "Attendance", "Live class", "Live quiz", "Security", "About & Help"],
 };
 
 const portalIcons = {
   Overview: "⌂", Calendar: "▦", Applications: "◎", Students: "♙", Certificates: "◇", Leaderboard: "↗", Mentors: "♟",
-  Stories: "✦", "My stories": "✦", Announcements: "◉", Programme: "▦", Learning: "▤", Assignments: "✓",
+  Stories: "✦", "My stories": "✦", Announcements: "◉", Programme: "▦", Learning: "▤", Assignments: "✓", Projects: "▣",
   Attendance: "◷", "Live class": "●", "Live quiz": "⚡", "Class Activity": "✎", Notifications: "◌", Settings: "⚙", Security: "⌾",
   Profile: "♙", "Profile requests": "◫",
 };
@@ -2134,6 +2135,7 @@ function StudentDashboard({ user, logout }) {
         {active === "Learning" && <LearningCenter mode="student" />}
         {active === "Class Activity" && <ClassActivityCenter mode="student" />}
         {active === "Assignments" && <AssignmentsCenter />}
+        {active === "Projects" && <ProjectsCenter />}
         {active === "Certificates" && <StudentCertificates />}
         {active === "Leaderboard" && <StudentOverallLeaderboard user={user} />}
         {active === "Live class" && <LiveClassCenter mode="student" user={user} />}
@@ -3687,6 +3689,7 @@ function AdminDashboard({ user, logout }) {
         {active === "Learning" && <LearningCenter mode="staff" demo={user.demo} />}
         {active === "Class Activity" && <ClassActivityCenter mode="admin" demo={user.demo} />}
         {active === "Assignments" && <AssignmentsCenter staff demo={user.demo} />}
+        {active === "Projects" && <ProjectsCenter staff demo={user.demo} />}
         {active === "Live class" && <LiveClassCenter mode="staff" user={user} demo={user.demo} />}
         {active === "Live quiz" && <QuizCenter mode="admin" demo={user.demo} />}
         {active === "Settings" && <AdminSettings demo={user.demo} onNavigate={setActive} />}
@@ -3716,6 +3719,7 @@ function MentorDashboard({ user, logout }) {
         {active === "Learning" && <LearningCenter mode="staff" />}
         {active === "Class Activity" && <ClassActivityCenter mode="admin" />}
         {active === "Assignments" && <AssignmentsCenter staff />}
+        {active === "Projects" && <ProjectsCenter staff />}
         {active === "Live class" && <LiveClassCenter mode="staff" user={user} />}
         {active === "Live quiz" && <QuizCenter mode="admin" />}
         {profileStudentId && <LearnerProfilePanel studentId={profileStudentId} onClose={() => setProfileStudentId(null)} />}

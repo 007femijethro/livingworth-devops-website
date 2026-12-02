@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { registerProjectRoutes } from './projects.js';
 import { startMissingWorkAlerts } from './missing-work.js';
 import 'dotenv/config';
 import {intakeQuote} from './intake-offer.js';
@@ -709,6 +710,7 @@ app.get('/api/staff/attendance/export', requireAuth, requireStaff, async (req, r
 registerQuizRoutes(app, pool, requireAuth, requireStaff, io);
 registerProbationRoutes(app,pool,requireAuth,requireAdmin);
 registerLearningRoutes(app, pool, requireAuth, requireStaff);
+registerProjectRoutes(app, pool, requireAuth, requireStaff);
 registerClassActivityRoutes(app, pool, requireAuth, requireStaff);
 registerMobileUpdateRoutes(app);
 registerMaterialExportRoutes(app, pool, requireAuth, requireStaff);
