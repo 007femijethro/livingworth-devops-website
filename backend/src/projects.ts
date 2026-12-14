@@ -3,7 +3,7 @@ import multer from 'multer';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-export const personalWindow = { startsAt: '2026-12-01T23:00:00.000Z', dueAt: '2026-12-09T22:59:59.999Z' };
+export const personalWindow = { startsAt: '2026-12-01T23:00:00.000Z', dueAt: '2026-12-19T22:59:59.999Z' };
 export const projectSlots = [
  { key:'personal', title:'Personal project', open:true, ...personalWindow },
  { key:'general', title:'General project', open:false },

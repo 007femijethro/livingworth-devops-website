@@ -6,7 +6,10 @@ test('personal project window uses WAT deadline and other slots remain unrelease
  assert.equal(projectWindowOpen(new Date('2026-12-01T22:59:59Z')),false);
  assert.equal(projectWindowOpen(new Date('2026-12-01T23:00:00Z')),true);
  assert.equal(projectWindowOpen(new Date('2026-12-09T22:59:59.999Z')),true);
- assert.equal(projectWindowOpen(new Date('2026-12-09T23:00:00Z')),false);
+ assert.equal(projectWindowOpen(new Date('2026-12-09T23:00:00Z')),true);
+ assert.equal(projectWindowOpen(new Date('2026-12-14T12:00:00Z')),true);
+ assert.equal(projectWindowOpen(new Date('2026-12-19T22:59:59.999Z')),true);
+ assert.equal(projectWindowOpen(new Date('2026-12-19T23:00:00Z')),false);
  assert.equal(projectSlots.length,3);assert.equal(projectSlots.filter(s=>s.open).length,1);
  assert.equal(projectLink('javascript:alert(1)'),null);assert.equal(projectLink('https://user:pass@example.com'),null);
 });
